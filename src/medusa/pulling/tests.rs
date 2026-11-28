@@ -31,7 +31,7 @@ fn provider(
             "enabled": false,
             "url": url,
             "apikey": apikey,
-            "search": { "backlog": { "enabled": false }, "manual": { "enabled": false }, "daily": { "enabled": false } },
+            "search": { "backlog": { "enabled": false }, "manual": { "enabled": false }, "daily": { "enabled": false }, "fallback": false, "mode": "eponly" },
         },
     })
 }
@@ -252,7 +252,7 @@ async fn prowlarr_is_linked_and_each_indexer_it_holds_not_yet_here_is_added_and_
         .rev()
         .find(|(method, path, _)| *method == Method::Post && path == "/api/v2/providers")
         .and_then(|(_, _, body)| body.clone());
-    let switched: Vec<(String, bool, bool)> = saved
+    let switched: Vec<(String, bool, bool, bool)> = saved
         .and_then(|body| body.get("providers").cloned())
         .and_then(|all| all.as_array().cloned())
         .unwrap_or_default()
@@ -267,15 +267,18 @@ async fn prowlarr_is_linked_and_each_indexer_it_holds_not_yet_here_is_added_and_
                 one.pointer("/config/search/manual/enabled")
                     .and_then(Value::as_bool)
                     == Some(true),
+                one.pointer("/config/search/fallback")
+                    .and_then(Value::as_bool)
+                    == Some(true),
             )
         })
         .collect();
     assert_eq!(
         switched,
         [
-            ("held".to_owned(), false, false),
-            ("usenet_four".to_owned(), true, true),
-            ("torrents_five".to_owned(), true, true),
+            ("held".to_owned(), false, false, false),
+            ("usenet_four".to_owned(), true, true, true),
+            ("torrents_five".to_owned(), true, true, true),
         ]
     );
 }
@@ -363,6 +366,23 @@ async fn nzbhydra2_is_added_as_a_newznab_provider_and_switched_on() {
                 json!({ "name": "Prowlarr", "url": "http://nzbhydra2:5076", "apikey": "the-aggregator-key" })
             )
         ))
+    );
+    let saved = asked(&fake)
+        .into_iter()
+        .rev()
+        .find(|(method, path, _)| *method == Method::Post && path == "/api/v2/providers")
+        .and_then(|(_, _, body)| body);
+    assert_eq!(
+        saved
+            .as_ref()
+            .and_then(|body| body.pointer("/providers/0/config/search")),
+        Some(&json!({
+            "backlog": { "enabled": true },
+            "manual": { "enabled": true },
+            "daily": { "enabled": true },
+            "fallback": true,
+            "mode": "eponly",
+        }))
     );
     let made = Fake::always(json(201, &json!({ "unexpected": true })));
     assert!(medusa(&made)

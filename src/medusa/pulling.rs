@@ -31,11 +31,12 @@ const TORRENT: &str = "torrent";
 
 const FOUND_NONE: u16 = 500;
 
-const SWITCHES: [&str; 4] = [
+const SWITCHES: [&str; 5] = [
     "/config/enabled",
     "/config/search/backlog/enabled",
     "/config/search/manual/enabled",
     "/config/search/daily/enabled",
+    "/config/search/fallback",
 ];
 
 const KEY_AT: &str = "/config/apikey";
