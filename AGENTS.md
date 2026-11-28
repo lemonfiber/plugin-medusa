@@ -57,8 +57,10 @@ history and the state its download handler reads from each client.
   after a restart switched off and with no address, because Medusa keeps its name
   in its settings; a provider with no address counts as nothing it pulls from.
   A provider the adapter adds is switched on for daily, backlog and manual
-  searches and keeps Medusa's episode search mode with its fallback on, so a
-  season Medusa finds no episode release of is searched again as a season pack.
+  searches, searches every TV category Prowlarr gives Sonarr (5000, 5010, 5020,
+  5030, 5040, 5045 and 5050) besides those Medusa gives it, and keeps Medusa's
+  episode search mode with its fallback on, so a season Medusa finds no episode
+  release of is searched again as a season pack.
 - **The adapter is ready once Medusa's API says which release it runs.** On a busy
   machine Medusa shows its sign-in page while that call still outlasts the adapter's
   time limit, so the sign-in page does not decide it.

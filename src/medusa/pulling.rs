@@ -39,6 +39,10 @@ const SWITCHES: [&str; 5] = [
     "/config/search/fallback",
 ];
 
+const CATEGORIES_AT: &str = "/config/catIds";
+
+const TV_CATEGORIES: [&str; 7] = ["5000", "5010", "5020", "5030", "5040", "5045", "5050"];
+
 const KEY_AT: &str = "/config/apikey";
 
 const URL_AT: &str = "/config/url";
@@ -87,6 +91,13 @@ fn switched_on(provider: &mut Value) {
     for at in SWITCHES {
         if let Some(flag) = provider.pointer_mut(at) {
             *flag = Value::Bool(true);
+        }
+    }
+    if let Some(Value::Array(held)) = provider.pointer_mut(CATEGORIES_AT) {
+        for category in TV_CATEGORIES {
+            if !held.iter().any(|one| one.as_str() == Some(category)) {
+                held.push(json!(category));
+            }
         }
     }
 }
