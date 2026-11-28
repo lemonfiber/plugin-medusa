@@ -824,3 +824,10 @@ async fn reading_its_indexers_again_is_unsupported_and_nothing_is_asked() {
     );
     assert!(fake.requests().is_empty());
 }
+
+#[test]
+fn a_provider_holding_no_categories_is_switched_on_and_given_none() {
+    let mut provider = json!({ "config": { "enabled": false } });
+    super::switched_on(&mut provider);
+    assert_eq!(provider, json!({ "config": { "enabled": true } }));
+}
