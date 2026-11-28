@@ -32,6 +32,7 @@ fn provider(
             "url": url,
             "apikey": apikey,
             "search": { "backlog": { "enabled": false }, "manual": { "enabled": false }, "daily": { "enabled": false }, "fallback": false, "mode": "eponly" },
+            "catIds": ["5030", "5040", "7000"],
         },
     })
 }
@@ -252,7 +253,7 @@ async fn prowlarr_is_linked_and_each_indexer_it_holds_not_yet_here_is_added_and_
         .rev()
         .find(|(method, path, _)| *method == Method::Post && path == "/api/v2/providers")
         .and_then(|(_, _, body)| body.clone());
-    let switched: Vec<(String, bool, bool, bool)> = saved
+    let switched: Vec<(String, bool, bool, bool, usize)> = saved
         .and_then(|body| body.get("providers").cloned())
         .and_then(|all| all.as_array().cloned())
         .unwrap_or_default()
@@ -270,15 +271,18 @@ async fn prowlarr_is_linked_and_each_indexer_it_holds_not_yet_here_is_added_and_
                 one.pointer("/config/search/fallback")
                     .and_then(Value::as_bool)
                     == Some(true),
+                one.pointer("/config/catIds")
+                    .and_then(Value::as_array)
+                    .map_or(0, Vec::len),
             )
         })
         .collect();
     assert_eq!(
         switched,
         [
-            ("held".to_owned(), false, false, false),
-            ("usenet_four".to_owned(), true, true, true),
-            ("torrents_five".to_owned(), true, true, true),
+            ("held".to_owned(), false, false, false, 3),
+            ("usenet_four".to_owned(), true, true, true, 8),
+            ("torrents_five".to_owned(), true, true, true, 8),
         ]
     );
 }
@@ -383,6 +387,14 @@ async fn nzbhydra2_is_added_as_a_newznab_provider_and_switched_on() {
             "fallback": true,
             "mode": "eponly",
         }))
+    );
+    assert_eq!(
+        saved
+            .as_ref()
+            .and_then(|body| body.pointer("/providers/0/config/catIds")),
+        Some(&json!([
+            "5030", "5040", "7000", "5000", "5010", "5020", "5045", "5050"
+        ]))
     );
     let made = Fake::always(json(201, &json!({ "unexpected": true })));
     assert!(medusa(&made)
