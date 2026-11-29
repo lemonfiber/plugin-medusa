@@ -4,7 +4,7 @@ schema_version = 1
 [plugin]
 id          = "medusa"
 name        = "Medusa"
-version     = "0.1.0"
+version     = "0.18.0"
 description = "Watches for new episodes and fetches them"
 without_it  = "Find and download episodes yourself"
 upstream    = "https://github.com/pymedusa/Medusa"
