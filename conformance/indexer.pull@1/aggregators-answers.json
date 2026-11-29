@@ -1,5 +1,5 @@
 {
-  "recorded_from": "lscr.io/linuxserver/medusa@sha256:b1fbd7a9eb699eed4873b9d8325bbff2981d673e26935093c0f8a4c12dca9de0",
+  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:abb3bf997aed5f3d5b0c5ab98581533a215c7ac5ded9ba02ba55d7a807a6f15a",
   "note": "What a fresh Medusa pulls its indexers from: no Prowlarr and no provider of its own.",
   "request": {"method": "POST", "path": "/lemonfiber/indexer.pull/v1/aggregators", "accept": "application/json"},
   "response": {

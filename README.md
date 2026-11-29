@@ -14,6 +14,11 @@ from each tag the release train cuts. It tells Medusa which Prowlarr or
 NZBHydra2 to take its indexers from, brings Medusa level with what Prowlarr holds
 each time lemonfiber seeds, and registers and reads its download clients, root
 folders, quality presets, series and what it has in flight.
+Medusa runs from `ghcr.io/lemonfiber/medusa`, which
+[lemonfiber-medusa](https://github.com/lemonfiber/lemonfiber-medusa) builds on
+linuxserver's Medusa image with one change: Medusa itself fetches the NZB of
+each Usenet release it grabs and hands SABnzbd or NZBGet the file, so the
+download client needs no way to the indexer.
 lemonfiber reaches Medusa through this adapter alone. lemonfiber mints Medusa's
 key and the name and password of its own pages, writes them into Medusa's
 settings before it first starts, and writes them into the adapter's
@@ -150,5 +155,6 @@ tree.
 ## Licence
 
 The code and data in this repository are under the licence in `LICENSE`.
-Medusa itself is under GPL-3.0-only and is not distributed here: this
-repository names an image, it does not contain one.
+Medusa is under GPL-3.0-only, and the image lemonfiber-medusa builds from
+linuxserver's Medusa image carries it, the files it changes included, under the
+same licence.
