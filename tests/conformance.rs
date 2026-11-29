@@ -238,7 +238,8 @@ async fn every_case_its_upstream_is_asked_is_recorded_and_read_as_the_core_reads
 }
 
 #[test]
-fn the_adapter_names_the_release_and_digest_its_recordings_were_taken_from() {
+fn the_adapter_names_the_release_its_upstream_is_built_on_and_the_digest_its_recordings_were_taken_from(
+) {
     let about = medusa_adapter::adapter::about();
     let upstream = upstream();
     assert_eq!(
@@ -247,6 +248,13 @@ fn the_adapter_names_the_release_and_digest_its_recordings_were_taken_from() {
             .iter()
             .map(|release| (release.version.clone(), release.digest.clone()))
             .collect::<Vec<_>>(),
-        [(text(&upstream, "tag"), text(&upstream, "digest"))]
+        [(
+            upstream
+                .get("built_on")
+                .and_then(toml::Value::as_table)
+                .map(|built_on| text(built_on, "release"))
+                .unwrap_or_default(),
+            text(&upstream, "digest")
+        )]
     );
 }
