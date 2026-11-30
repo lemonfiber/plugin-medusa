@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:abb3bf997aed5f3d5b0c5ab98581533a215c7ac5ded9ba02ba55d7a807a6f15a",
+  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:cfd446af9957da54c3d5bfc23ddfee4c8a046155ebe1582ff8f2310d68e55433",
   "note": "Its API key, asked for presenting nothing, on a fresh instance started from the settings lemonfiber writes. No key is the pass: a Medusa with no account on its own pages hands its key to anybody, so the account lemonfiber minted has to be in force from its first start.",
   "request": {"method": "GET", "path": "/getkey/"},
   "response": {
