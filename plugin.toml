@@ -27,7 +27,7 @@ memory_mib  = 300
 reaches     = "television metadata providers"
 asks_for    = "Reads series, season and episode information, artwork and air dates for what is in your library and what you add to it."
 takes_data  = true
-user_mode   = "puid-env"
+user_mode   = "uid"
 media_types = ["tv"]
 native      = "medusa"
 
