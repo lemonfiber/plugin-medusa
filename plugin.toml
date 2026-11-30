@@ -15,8 +15,8 @@ forms       = ["tv", "auto", "full"]
 id          = "medusa"
 name        = "Medusa"
 image       = "ghcr.io/lemonfiber/medusa"
-digest      = "sha256:abb3bf997aed5f3d5b0c5ab98581533a215c7ac5ded9ba02ba55d7a807a6f15a"
-tag         = "main-7a87cd3bd541"
+digest      = "sha256:cfd446af9957da54c3d5bfc23ddfee4c8a046155ebe1582ff8f2310d68e55433"
+tag         = "main-40748a9689fa"
 built_on    = { image = "lscr.io/linuxserver/medusa", release = "v1.0.27-ls300" }
 port        = 8086
 bind        = "loopback"

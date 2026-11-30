@@ -1,5 +1,5 @@
 {
-  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:abb3bf997aed5f3d5b0c5ab98581533a215c7ac5ded9ba02ba55d7a807a6f15a",
+  "recorded_from": "ghcr.io/lemonfiber/medusa@sha256:cfd446af9957da54c3d5bfc23ddfee4c8a046155ebe1582ff8f2310d68e55433",
   "note": "An add with no catalogue identifier: refused before Medusa is asked, since a series is added by its TheTVDB id.",
   "request": {"method": "POST", "path": "/lemonfiber/library.curate/v1/add", "accept": "application/json"},
   "response": {
